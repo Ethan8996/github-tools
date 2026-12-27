@@ -1,0 +1,85 @@
+{
+  "profile": {
+    "name": "kuma",
+    "title": "kuma の 成长记录",
+    "nameMeaning": "日语「熊」的意思，因为这只小狸花的鼻头也是黑黑的",
+    "breed": "狸花加白",
+    "gender": "公猫",
+    "birthdayApprox": "2026-08-20",
+    "adoptionDate": "2026-12-27",
+    "avatar": "images/kuma/kuma-profile.jpg"
+  },
+  "events": [
+    {
+      "id": "2026-10-30-feline-trivalent-1",
+      "date": "2026-10-30",
+      "time": "",
+      "category": "vaccine",
+      "title": "猫三联第 1 针接种",
+      "detail": "送养人反馈已完成第一针猫三联疫苗接种。",
+      "weightKg": null,
+      "photo": "",
+      "tags": [
+        "猫三联",
+        "第1针"
+      ]
+    },
+    {
+      "id": "2026-11-22-feline-trivalent-2",
+      "date": "2026-11-22",
+      "time": "",
+      "category": "vaccine",
+      "title": "猫三联第 2 针接种",
+      "detail": "送养人反馈已完成第二针猫三联疫苗接种。",
+      "weightKg": null,
+      "photo": "",
+      "tags": [
+        "猫三联",
+        "第2针"
+      ]
+    },
+    {
+      "id": "2026-12-18-feline-trivalent-3",
+      "date": "2026-12-18",
+      "time": "",
+      "category": "vaccine",
+      "title": "猫三联第 3 针接种",
+      "detail": "送养人反馈已完成第三针猫三联疫苗接种，幼猫期猫三联基础免疫全部完成。",
+      "weightKg": null,
+      "photo": "",
+      "tags": [
+        "猫三联",
+        "第3针",
+        "基础免疫完成"
+      ]
+    },
+    {
+      "id": "2026-12-27-kuma-arrived-home",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "category": "milestone",
+      "title": "kuma 来到我家",
+      "detail": "有爱心的送养人亲自把 kuma 送到家里，还陪着一起玩了一会儿。送养人离开后有点害羞，抱进床边的猫屋里乖乖适应新家。",
+      "weightKg": null,
+      "photo": "images/kuma/kuma-profile.jpg",
+      "tags": [
+        "到家第一天",
+        "领养纪念"
+      ]
+    },
+    {
+      "id": "2026-12-27-first-internal-deworming",
+      "date": "2026-12-27",
+      "time": "16:00",
+      "category": "deworming",
+      "title": "首次体内驱虫喂药",
+      "detail": "12 月 27 日下午顺利完成体内驱虫喂药。",
+      "weightKg": null,
+      "photo": "",
+      "tags": [
+        "体内驱虫",
+        "喂药"
+      ]
+    }
+  ]
+}

@@ -66,6 +66,11 @@ const routes = [
     path: '/commands',
     name: 'ToolCommands',
     component: () => import('../views/ToolCommands.vue')
+  },
+  {
+    path: '/kuma',
+    name: 'KumaGrowth',
+    component: () => import('../views/KumaGrowth.vue')
   }
 ]
 

@@ -142,6 +142,12 @@ const tools = [
     path: '/mermaid-canvas',
     title: 'Mermaid 画布',
     description: '编辑流程图，切换主题并导出 SVG 或 PNG'
+  },
+  {
+    index: '13',
+    path: '/kuma',
+    title: 'kuma の 成长记录',
+    description: '记录黑鼻子小猫 kuma 的成长轨迹、疫苗驱虫与日常里程碑'
   }
 ]
 
