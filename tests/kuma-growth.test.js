@@ -297,4 +297,8 @@ test('router, home view, and AGENTS.md expose Kuma growth page and logging guide
   assert.match(agentsSource, /deworming/);
   assert.match(agentsSource, /猫三联/);
   assert.match(agentsSource, /体内驱虫/);
+
+  const componentSource = fs.readFileSync(componentPath, 'utf8');
+  assert.doesNotMatch(componentSource, /typeof\s+process/);
+  assert.match(componentSource, /process\.env\.BASE_URL/);
 });

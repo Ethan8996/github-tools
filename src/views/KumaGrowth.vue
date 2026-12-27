@@ -696,9 +696,7 @@ export default {
       if (/^https?:\/\//i.test(text)) {
         return text
       }
-      const baseUrl = (typeof process !== 'undefined' && process.env && process.env.BASE_URL)
-        ? process.env.BASE_URL
-        : '/'
+      const baseUrl = process.env.BASE_URL || '/'
       const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`
       return `${normalizedBase}${text.replace(/^\/+/, '')}`
     },
