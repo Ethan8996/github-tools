@@ -54,6 +54,20 @@
       ]
     },
     {
+      "id": "2026-12-27-weight-check",
+      "date": "2026-12-27",
+      "time": "",
+      "category": "weight",
+      "title": "到家称重 1.9 kg",
+      "detail": "12 月 27 日（周日）到家当天称重 1.9 kg。",
+      "weightKg": 1.9,
+      "photo": "",
+      "tags": [
+        "体重",
+        "称重"
+      ]
+    },
+    {
       "id": "2026-12-27-kuma-arrived-home",
       "date": "2026-12-27",
       "time": "14:00",
@@ -79,6 +93,20 @@
       "tags": [
         "体内驱虫",
         "喂药"
+      ]
+    },
+    {
+      "id": "2027-01-02-weight-check",
+      "date": "2027-01-02",
+      "time": "",
+      "category": "weight",
+      "title": "称重 2.0 kg",
+      "detail": "体重涨到 2.0 kg，较上周日（2026-12-27）的 1.9 kg 增重 0.1 kg。",
+      "weightKg": 2,
+      "photo": "",
+      "tags": [
+        "体重",
+        "称重"
       ]
     }
   ]

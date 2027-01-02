@@ -105,6 +105,14 @@ test('initial kuma-growth.json contains valid profile, seeded events, and existi
   assert.equal(summary.internalDeworming.lastDate, '2026-12-27');
   assert.equal(summary.internalDeworming.nextDate, '2027-03-27');
   assert.equal(summary.rabies.completed, false);
+  assert.equal(
+    summary.weight.records.some((item) => item.date === '2026-12-27' && item.weightKg === 1.9),
+    true
+  );
+  assert.equal(
+    summary.weight.records.some((item) => item.date === '2027-01-02' && item.weightKg === 2),
+    true
+  );
 });
 
 test('kumaGrowth utilities validate dates, times, weights, tags, and photos', () => {
@@ -155,9 +163,16 @@ test('kumaGrowth calculates age, days home, sorting, filtering, and care summari
   assert.equal(kumaUtils.calculateDaysHome('2026-12-27', '2026-12-29'), 3);
   assert.equal(kumaUtils.calculateDaysHome('2026-12-27', '2026-12-26'), 0);
 
-  const sortedDesc = kumaUtils.sortKumaEvents(kumaData.events, 'desc');
-  assert.equal(sortedDesc[0].id, '2026-12-27-first-internal-deworming');
-  assert.equal(sortedDesc[sortedDesc.length - 1].date, '2026-10-30');
+  const sortedDesc = kumaUtils.sortKumaEvents([
+    { id: 'early-day', date: '2026-10-30', time: '' },
+    { id: 'same-day-morning', date: '2026-12-27', time: '09:00' },
+    { id: 'same-day-afternoon', date: '2026-12-27', time: '16:00' },
+    { id: 'later-day', date: '2027-01-02', time: '' }
+  ], 'desc');
+  assert.equal(sortedDesc[0].id, 'later-day');
+  assert.equal(sortedDesc[1].id, 'same-day-afternoon');
+  assert.equal(sortedDesc[2].id, 'same-day-morning');
+  assert.equal(sortedDesc[sortedDesc.length - 1].id, 'early-day');
 
   const vaccineOnly = kumaUtils.filterKumaEvents(kumaData.events, { category: 'vaccine' });
   assert.equal(vaccineOnly.length, 3);
@@ -166,32 +181,34 @@ test('kumaGrowth calculates age, days home, sorting, filtering, and care summari
   assert.equal(searched.length, 1);
   assert.equal(searched[0].id, '2026-12-27-kuma-arrived-home');
 
+  const fixtureEvents = [
+    {
+      id: '2027-01-15-rabies',
+      date: '2027-01-15',
+      time: '',
+      category: 'vaccine',
+      title: '狂犬疫苗接种',
+      detail: '',
+      weightKg: 2.1,
+      photo: '',
+      tags: ['狂犬']
+    },
+    {
+      id: '2027-02-20-neuter',
+      date: '2027-02-20',
+      time: '',
+      category: 'medical',
+      title: '完成绝育手术',
+      detail: '体外驱虫同步完成',
+      weightKg: 2.65,
+      photo: '',
+      tags: ['绝育', '体外驱虫']
+    }
+  ];
+  const initialWeightCount = kumaUtils.computeCareSummary(kumaData.profile, kumaData.events, '2027-02-20').weight.records.length;
   const care = kumaUtils.computeCareSummary(
     kumaData.profile,
-    kumaData.events.concat([
-      {
-        id: '2027-01-15-rabies',
-        date: '2027-01-15',
-        time: '',
-        category: 'vaccine',
-        title: '狂犬疫苗接种',
-        detail: '',
-        weightKg: 2.1,
-        photo: '',
-        tags: ['狂犬']
-      },
-      {
-        id: '2027-02-20-neuter',
-        date: '2027-02-20',
-        time: '',
-        category: 'medical',
-        title: '完成绝育手术',
-        detail: '体外驱虫同步完成',
-        weightKg: 2.65,
-        photo: '',
-        tags: ['绝育', '体外驱虫']
-      }
-    ]),
+    kumaData.events.concat(fixtureEvents),
     '2027-02-20'
   );
 
@@ -199,7 +216,7 @@ test('kumaGrowth calculates age, days home, sorting, filtering, and care summari
   assert.equal(care.externalDeworming.completed, true);
   assert.equal(care.externalDeworming.nextDate, '2027-03-20');
   assert.equal(care.neuter.completed, true);
-  assert.equal(care.weight.records.length, 2);
+  assert.equal(care.weight.records.length, initialWeightCount + 2);
   assert.equal(care.weight.latest.weightKg, 2.65);
 });
 
@@ -241,7 +258,7 @@ test('KumaGrowth view supports adding, editing, deleting, filtering, discarding,
 
   // Add event
   vmState.openCreateForm();
-  vmState.eventForm.date = '2027-01-05';
+  vmState.eventForm.date = '2099-01-05';
   vmState.eventForm.category = 'weight';
   vmState.eventForm.title = '首次称重';
   vmState.eventForm.weightKg = '1.92';
